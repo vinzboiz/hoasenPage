@@ -1,0 +1,207 @@
+/* Khám phá Hoa Sen — full-width, overlay xanh, nội dung trắng căn giữa */
+.explore-banner {
+  --explore-blue-deep: #063d7a;
+  --explore-blue-mid: #0d5cab;
+  --explore-overlay: rgba(0, 74, 153, 0.72);
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.explore-banner__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.explore-banner__viewport {
+  position: relative;
+  min-height: clamp(300px, 42vw, 460px);
+}
+
+.explore-banner__track {
+  display: flex;
+  height: 100%;
+  min-height: inherit;
+  transition: transform 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-banner__track {
+    transition: none;
+  }
+}
+
+.explore-banner__slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+  background-color: var(--explore-blue-mid);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Lớp xanh đè ảnh (ảnh sáng vẫn đọc được chữ trắng lớn) */
+.explore-banner__slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    var(--explore-overlay) 0%,
+    rgba(0, 51, 102, 0.68) 42%,
+    rgba(6, 45, 105, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.explore-banner__slide--no-image::before {
+  background: linear-gradient(
+    135deg,
+    #052e5c 0%,
+    var(--explore-blue-mid) 45%,
+    var(--explore-blue-deep) 100%
+  );
+}
+
+.explore-banner__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(1020px, 100%);
+  margin-inline: auto;
+  text-align: center;
+  color: #ffffff;
+}
+
+.explore-banner__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2.1rem, 5.5vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+.explore-banner__tagline {
+  margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.4;
+  opacity: 0.98;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.22);
+}
+
+.explore-banner__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0;
+  font-size: clamp(0.82rem, 1.65vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.explore-banner__nav-link {
+  color: inherit;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  outline: none;
+  transition: background 0.2s ease;
+}
+
+.explore-banner__nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.explore-banner__nav-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.explore-banner__sep {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 400;
+  -webkit-user-select: none;
+  user-select: none;
+  padding: 0 0.15rem;
+}
+
+.explore-banner__edge-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--explore-blue-mid);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.explore-banner__edge-btn:hover {
+  background: #ffffff;
+}
+
+.explore-banner__edge-btn:focus-visible {
+  outline: 3px solid var(--hsu-accent, #e8b84a);
+  outline-offset: 2px;
+}
+
+.explore-banner__edge-btn--prev {
+  left: clamp(0.25rem, 2vw, 1rem);
+}
+
+.explore-banner__edge-btn--next {
+  right: clamp(0.25rem, 2vw, 1rem);
+}
+
+.explore-banner__edge-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .explore-banner__nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .explore-banner__sep {
+    display: none;
+  }
+
+  .explore-banner__edge-btn {
+    width: 36px;
+    height: 44px;
+  }
+}

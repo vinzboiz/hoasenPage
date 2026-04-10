@@ -1,0 +1,139 @@
+/* Đào tạo — khối tối đa 1120px, gap 85px, ảnh 200×128px, nhãn 240×50px */
+.programs-carousel {
+  --pc-blue: #004a99;
+  --pc-shell-w: 1120px;
+  --pc-gap: 85px;
+  --pc-img-w: 200px;
+  --pc-img-h: 128px;
+  --pc-label-w: 240px;
+  --pc-label-h: 50px;
+
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+  background: #ffffff;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.programs-carousel__shell {
+  width: 100%;
+  max-width: var(--pc-shell-w);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.programs-carousel__grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--pc-img-w));
+  column-gap: var(--pc-gap);
+  row-gap: var(--pc-gap);
+  align-items: start;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 1100px) {
+  .programs-carousel__grid {
+    grid-template-columns: repeat(2, var(--pc-img-w));
+    column-gap: clamp(2rem, 5vw, 3rem);
+    row-gap: clamp(2rem, 5vw, 3rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .programs-carousel__grid {
+    grid-template-columns: var(--pc-img-w);
+  }
+}
+
+.programs-carousel__card {
+  box-sizing: border-box;
+  width: var(--pc-img-w);
+  /* Nhãn cao 50px + chồng đáy ảnh (~20px) */
+  padding-bottom: 2.5rem;
+}
+
+.programs-carousel__card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  transition: opacity 0.2s;
+}
+
+.programs-carousel__card-link:hover {
+  opacity: 0.94;
+}
+
+.programs-carousel__media {
+  position: relative;
+  width: var(--pc-img-w);
+  line-height: 0;
+  overflow: visible;
+}
+
+.programs-carousel__media-crop {
+  width: var(--pc-img-w);
+  height: var(--pc-img-h);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.programs-carousel__media-crop img {
+  width: var(--pc-img-w);
+  height: var(--pc-img-h);
+  object-fit: cover;
+  display: block;
+  vertical-align: middle;
+}
+
+/*
+ * Nhãn 240×50px: mé trái lệch vào trong ảnh ~24px, mé phải tràn ra (24+240−200 = 64px);
+ * dịch sang phải so với căn full-width; đáy chồng xuống dưới ảnh.
+ */
+.programs-carousel__label {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--pc-label-w);
+  height: var(--pc-label-h);
+  left: 24px;
+  right: auto;
+  bottom: -20px;
+  top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0 0.65rem 0 0.5rem;
+  background: var(--pc-blue);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.programs-carousel__label-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.programs-carousel__label-text {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}

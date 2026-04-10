@@ -1,0 +1,175 @@
+/* Lưới ảnh — full width, gap 5px; cột 2: ảnh 5 (midTop) 1 hàng, ảnh 7 (midBottom) 2 hàng = 2/3 chiều cao ảnh 4 */
+.gallery-mosaic {
+  --gallery-max: 100%;
+  --gallery-gap: 5px;
+  --gallery-radius: 6px;
+  --gallery-row-min: clamp(120px, 12vw, 200px);
+
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  padding: 20px 0;
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.gallery-mosaic__shell {
+  width: 100%;
+  max-width: var(--gallery-max);
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.gallery-mosaic__title {
+  margin: 0 0 1rem;
+  padding: 0;
+  text-align: center;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  color: #004a99;
+  letter-spacing: -0.02em;
+}
+
+.gallery-mosaic__title:empty {
+  display: none;
+}
+
+.gallery-mosaic__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(3, minmax(var(--gallery-row-min), 1fr));
+  gap: var(--gallery-gap);
+  min-height: 0;
+}
+
+/* Hàng 1 */
+.gallery-mosaic__cell--top-left {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: 8 / 5;
+}
+
+.gallery-mosaic__cell--top-center {
+  grid-column: 2;
+  grid-row: 1;
+  aspect-ratio: 8 / 5;
+}
+
+.gallery-mosaic__cell--top-right {
+  grid-column: 3;
+  grid-row: 1;
+  aspect-ratio: 8 / 5;
+}
+
+/* Cột 1: ảnh dọc span hàng 2–4 */
+.gallery-mosaic__cell--tall-left {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  min-height: 0;
+}
+
+/* Cột 2: ảnh 5 — 1/3 chiều cao khối hàng 2–4 (một hàng lưới) */
+.gallery-mosaic__cell--mid-top {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 0;
+}
+
+/* Cột 2: ảnh 7 — 2/3 chiều cao ảnh 4 (hai hàng lưới 3–4) */
+.gallery-mosaic__cell--mid-bottom {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+  min-height: 0;
+}
+
+/* Cột 3 */
+.gallery-mosaic__cell--right-top {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.gallery-mosaic__cell--right-mid {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.gallery-mosaic__cell--right-bottom {
+  grid-column: 3;
+  grid-row: 4;
+}
+
+.gallery-mosaic__cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--gallery-radius);
+  background: #e8ecf2;
+  min-height: 0;
+  margin: 0;
+}
+
+.gallery-mosaic__cell--top-left,
+.gallery-mosaic__cell--top-center,
+.gallery-mosaic__cell--top-right {
+  align-self: stretch;
+}
+
+.gallery-mosaic__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .gallery-mosaic__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gallery-gap);
+  }
+
+  .gallery-mosaic__cell {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
+  }
+
+  .gallery-mosaic__cell--tall-left {
+    aspect-ratio: 3 / 4;
+    min-height: 280px;
+  }
+
+  .gallery-mosaic__cell--top-left {
+    order: 1;
+  }
+
+  .gallery-mosaic__cell--top-center {
+    order: 2;
+  }
+
+  .gallery-mosaic__cell--top-right {
+    order: 3;
+  }
+
+  .gallery-mosaic__cell--tall-left {
+    order: 4;
+  }
+
+  .gallery-mosaic__cell--mid-top {
+    order: 5;
+  }
+
+  .gallery-mosaic__cell--mid-bottom {
+    order: 6;
+  }
+
+  .gallery-mosaic__cell--right-top {
+    order: 7;
+  }
+
+  .gallery-mosaic__cell--right-mid {
+    order: 8;
+  }
+
+  .gallery-mosaic__cell--right-bottom {
+    order: 9;
+  }
+}

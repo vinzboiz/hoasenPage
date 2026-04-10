@@ -1,0 +1,69 @@
+/* Kiểm định & Chứng nhận quốc tế — 2 ảnh (nội dung trong ảnh) */
+.accreditation {
+  --acc-blue: #003366;
+  --acc-border: #e8e0f0;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(1rem, 3vw, 1.5rem) 0;
+  background: #faf8fc;
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.accreditation__shell {
+  width: 100%;
+  max-width: min(1200px, 100%);
+  margin-inline: auto;
+  border: 1px solid var(--acc-border);
+  border-radius: 4px;
+  padding: clamp(0.75rem, 2vw, 1.25rem) 0;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 51, 102, 0.06);
+}
+
+.accreditation__title {
+  margin: 0 0 clamp(1rem, 4vw, 1.5rem);
+  text-align: center;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  color: var(--acc-blue);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.accreditation__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  align-items: stretch;
+}
+
+@media (max-width: 800px) {
+  .accreditation__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accreditation__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e8e4ef;
+}
+
+.accreditation__media {
+  line-height: 0;
+  background: #e5e5e5;
+}
+
+.accreditation__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 520;
+  object-fit: cover;
+  display: block;
+  vertical-align: middle;
+}

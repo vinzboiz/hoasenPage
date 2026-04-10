@@ -1,0 +1,56 @@
+:root {
+  --hsu-purple: #6b2d7a;
+  --hsu-purple-dark: #4a1f55;
+  --hsu-purple-light: #8b4a9c;
+  --hsu-accent: #e8b84a;
+  --hsu-bg: #f8f6fa;
+  --hsu-text: #2d2438;
+  --hsu-muted: #5c5366;
+  --hsu-border: #e6e0ed;
+  --hsu-white: #ffffff;
+  --hsu-shadow: 0 8px 32px rgba(74, 31, 85, 0.08);
+  --font: 'Be Vietnam Pro', system-ui, sans-serif;
+  --container: min(1200px, 100% - 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--hsu-text);
+  background: var(--hsu-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

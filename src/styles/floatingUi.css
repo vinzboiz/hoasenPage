@@ -1,0 +1,340 @@
+/* Thanh social trái + nút lên đầu + chat + panel (giao diện) */
+
+/* —— Social rail trái —— */
+.float-social {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10020;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.float-social__panel {
+  display: flex;
+  flex-direction: column;
+  width: 52px;
+  background: #ffffff;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.float-social__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid #e8e8e8;
+  background: #ffffff;
+  color: #004694;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.float-social__toggle:hover {
+  background: #f5f8fc;
+}
+
+.float-social__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.float-social__list li {
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.float-social__list li:last-child {
+  border-bottom: none;
+}
+
+.float-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: inherit;
+}
+
+.float-social__link:hover {
+  background: #f5f8fc;
+}
+
+.float-social__peek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: #ffffff;
+  color: #004694;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.12);
+  font-family: inherit;
+}
+
+@media (max-width: 480px) {
+  .float-social {
+    top: auto;
+    bottom: 120px;
+    transform: none;
+  }
+
+  .float-social__peek {
+    top: auto;
+    bottom: 120px;
+    transform: none;
+  }
+}
+
+
+/* —— Góc phải: lên đầu + chat —— */
+.float-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 72px;
+  height: 118px;
+  z-index: 10010;
+  pointer-events: none;
+}
+
+.float-dock > * {
+  pointer-events: auto;
+}
+
+.float-dock__top {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: rgba(0, 35, 80, 0.42);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
+
+.float-dock__top:hover {
+  background: rgba(0, 35, 80, 0.55);
+}
+
+.float-dock__chat {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #1877f2;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  z-index: 2;
+}
+
+.float-dock__chat:hover {
+  filter: brightness(1.05);
+}
+
+.float-dock__top:focus-visible,
+.float-dock__chat:focus-visible,
+.float-social__toggle:focus-visible,
+.float-social__peek:focus-visible {
+  outline: 3px solid var(--hsu-accent, #e8b84a);
+  outline-offset: 2px;
+}
+
+/* —— Panel chat —— */
+.chat-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(520px, calc(100vh - 120px));
+  z-index: 10015;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.chat-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #0d5cab;
+  color: #ffffff;
+}
+
+.chat-panel__brand {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.chat-panel__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #ffffff;
+  position: relative;
+}
+
+.chat-panel__logo::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #0d5cab, #004694);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 35%, 50% 100%, 0% 35%);
+}
+
+.chat-panel__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.chat-panel__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.95;
+  line-height: 1.35;
+}
+
+.chat-panel__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.chat-panel__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chat-panel__body {
+  padding: 1rem 1rem 1.1rem;
+  overflow-y: auto;
+  color: #333;
+}
+
+.chat-panel__intro {
+  margin: 0 0 1rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.chat-panel__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chat-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.chat-panel__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.chat-panel__req {
+  color: #c8102e;
+}
+
+.chat-panel__input {
+  min-height: 40px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.chat-panel__input:focus {
+  outline: none;
+  border-color: #0d5cab;
+  box-shadow: 0 0 0 2px rgba(13, 92, 171, 0.2);
+}
+
+.chat-panel__submit {
+  margin-top: 0.35rem;
+  min-height: 46px;
+  border: none;
+  border-radius: 6px;
+  background: #4a9eff;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chat-panel__submit:hover {
+  filter: brightness(1.05);
+}
+
+@media (max-width: 480px) {
+  .chat-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 96px;
+    max-height: calc(100vh - 140px);
+  }
+
+  .float-dock {
+    right: 14px;
+    bottom: 16px;
+  }
+}

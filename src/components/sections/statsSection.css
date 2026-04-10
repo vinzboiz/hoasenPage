@@ -1,0 +1,118 @@
+/* Banner thống kê — full width, 4 cột, kẻ dọc, icon tròn trắng */
+.stats-banner {
+  --stats-blue: #0056b3;
+
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--stats-blue);
+  color: #ffffff;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.stats-banner__shell {
+  width: 100%;
+  max-width: min(1200px, 100%);
+  margin-inline: auto;
+}
+
+.stats-banner__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  text-align: center;
+  align-items: stretch;
+}
+
+.stats-banner__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.5rem clamp(1rem, 3vw, 1.75rem);
+  box-sizing: border-box;
+}
+
+/* Kẻ dọc giữa các cột (desktop) */
+@media (min-width: 901px) {
+  .stats-banner__item:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* 2 cột: kẻ dọc + kẻ ngang giữa hai hàng */
+@media (max-width: 900px) and (min-width: 521px) {
+  .stats-banner__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-banner__item:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .stats-banner__item:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .stats-banner__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-banner__item:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    padding-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stats-banner__item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: none;
+  }
+}
+
+.stats-banner__icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.stats-banner__icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.stats-banner__stat {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.stats-banner__desc {
+  margin: 0;
+  font-size: clamp(0.875rem, 1.5vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 16rem;
+  margin-inline: auto;
+}

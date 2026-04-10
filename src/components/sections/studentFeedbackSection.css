@@ -1,0 +1,262 @@
+/* Phản hồi sinh viên — thẻ trái + ảnh đôi (không nền xanh), kích thước cố định */
+.feedback {
+  --feedback-blue: #004a99;
+  --feedback-bg: #eceef4;
+  --feedback-muted: #5c5366;
+  --feedback-card-radius: 14px;
+  --feedback-img-radius: 12px;
+  --feedback-img-main-w: 270px;
+  --feedback-img-main-h: 265px;
+  --feedback-img-sec-w: 230px;
+  --feedback-img-sec-h: 225px;
+
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--feedback-bg);
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(0.75rem, 3vw, 1.25rem);
+  font-family: 'Montserrat', 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+.feedback__shell {
+  width: 100%;
+  max-width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.feedback__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+@media (max-width: 900px) {
+  .feedback__layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.feedback__card-wrap {
+  position: relative;
+  z-index: 2;
+  margin-right: clamp(-1.5rem, -2.5vw, -0.75rem);
+}
+
+@media (max-width: 900px) {
+  .feedback__card-wrap {
+    margin-right: 0;
+  }
+}
+
+.feedback__card {
+  position: relative;
+  background: #ffffff;
+  border-radius: var(--feedback-card-radius);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+  padding: clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2vw, 1.25rem);
+  min-height: 0;
+}
+
+.feedback__quote-icon {
+  display: block;
+  width: 32px;
+  height: 26px;
+  margin-bottom: 0.5rem;
+  color: var(--feedback-blue);
+  flex-shrink: 0;
+}
+
+.feedback__quote {
+  margin: 0;
+  font-size: clamp(0.82rem, 1.15vw, 0.92rem);
+  line-height: 1.55;
+  font-style: italic;
+  color: #1a1a1a;
+}
+
+.feedback__rule {
+  margin: clamp(0.65rem, 1.5vw, 0.9rem) 0 clamp(0.5rem, 1.2vw, 0.65rem);
+  height: 2px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--feedback-blue),
+    rgba(0, 74, 153, 0.15)
+  );
+  border-radius: 2px;
+}
+
+.feedback__name {
+  margin: 0 0 0.35rem;
+  font-size: clamp(0.82rem, 1.15vw, 0.9rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--feedback-blue);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.feedback__meta {
+  margin: 0;
+  font-size: clamp(0.72rem, 1.05vw, 0.8rem);
+  line-height: 1.45;
+  color: var(--feedback-muted);
+}
+
+.feedback__meta + .feedback__meta {
+  margin-top: 0.25rem;
+}
+
+/* Khối ảnh: không nền xanh, chỉ flex + nút prev/next */
+.feedback__visual-block {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.feedback__nav-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--feedback-blue);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.feedback__nav-btn--prev {
+  left: 0;
+}
+
+.feedback__nav-btn--next {
+  right: 0;
+}
+
+.feedback__nav-btn:hover {
+  background: #f5f8fc;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24);
+}
+
+.feedback__nav-btn:focus-visible {
+  outline: 3px solid var(--hsu-accent, #e8b84a);
+  outline-offset: 2px;
+}
+
+.feedback__visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(0.5rem, 1.2vw, 0.75rem);
+  padding: 0 clamp(2.5rem, 4vw, 3rem);
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .feedback__visual {
+    justify-content: center;
+    padding: 0 clamp(2.25rem, 6vw, 2.75rem);
+  }
+}
+
+.feedback__photo-main {
+  flex: 0 0 auto;
+  width: var(--feedback-img-main-w);
+  height: var(--feedback-img-main-h);
+  max-width: min(100%, var(--feedback-img-main-w));
+  border-radius: var(--feedback-img-radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+  line-height: 0;
+}
+
+.feedback__photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.feedback__photo-secondary {
+  flex: 0 0 auto;
+  width: var(--feedback-img-sec-w);
+  height: var(--feedback-img-sec-h);
+  max-width: min(100%, var(--feedback-img-sec-w));
+  border-radius: var(--feedback-img-radius);
+  overflow: hidden;
+  border: 3px solid rgba(107, 45, 122, 0.4);
+  box-shadow: 0 8px 22px rgba(74, 31, 85, 0.1);
+  line-height: 0;
+  align-self: center;
+}
+
+.feedback__photo-secondary img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .feedback__photo-main {
+    width: min(100%, var(--feedback-img-main-w));
+    height: auto;
+    aspect-ratio: 270 / 265;
+  }
+
+  .feedback__photo-secondary {
+    width: min(100%, var(--feedback-img-sec-w));
+    height: auto;
+    aspect-ratio: 230 / 225;
+  }
+
+  .feedback__photo-main img,
+  .feedback__photo-secondary img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: inherit;
+    object-fit: cover;
+  }
+}
+
+.feedback__panel {
+  animation: feedback-fade-in 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback__panel {
+    animation: none;
+  }
+}
+
+@keyframes feedback-fade-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
